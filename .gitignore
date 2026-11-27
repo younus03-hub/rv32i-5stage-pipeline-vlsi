@@ -1,0 +1,11 @@
+build/
+sim/build/
+*.vcd
+*.fst
+*.log
+*.out
+*.o
+*.a
+.vscode/
+.idea/
+.DS_Store
