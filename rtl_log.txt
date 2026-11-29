@@ -1,0 +1,22 @@
+STORE: ADDR=00000040 WDATA=0000002a WE=1111
+STORE: addr=00000040 data=0000002a we=1111
+STORE: ADDR=00000044 WDATA=00000032 WE=1111
+STORE: addr=00000044 data=00000032 we=1111
+STORE: ADDR=00000048 WDATA=0000006a WE=1111
+STORE: addr=00000048 data=0000006a we=1111
+STORE: ADDR=0000004c WDATA=00000016 WE=1111
+STORE: addr=0000004c data=00000016 we=1111
+PASS: dmem[16] = 42
+========== REGISTER DEBUG ==========
+====================================
+========== MEMORY DEBUG ==========
+dmem[16] = 42
+dmem[17] = 50
+dmem[18] = 106
+dmem[19] = 22
+==================================
+PASS: RV32I pipeline smoke test
+- tb/tb_rv32i_core_gls.sv:100: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01
+- Verilator: $finish at 830ns; walltime 0.003 s; speed 304.423 us/s
+- Verilator: cpu 0.003 s on 1 threads; alloced 89 MB

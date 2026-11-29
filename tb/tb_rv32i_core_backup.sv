@@ -41,7 +41,7 @@ module tb_rv32i_core;
     );
 
     initial begin
-        $readmemh("sim/program.hex", mem.mem);
+        $readmemh("sim/program.hex", mem.mem, 0, 2);
         repeat (3) @(posedge clk);
         rst_n <= 1'b1;
 

@@ -12,14 +12,14 @@ module rv32i_forward_unit (
         forward_a = 2'b00;
         forward_b = 2'b00;
 
-        if (ex_mem_reg_write && (ex_mem_rd != 0) && (ex_mem_rd == ex_rs1))
+        if (ex_mem_reg_write && (ex_mem_rd != 5'd0) && (ex_mem_rd == ex_rs1))
             forward_a = 2'b10;
-        else if (mem_wb_reg_write && (mem_wb_rd != 0) && (mem_wb_rd == ex_rs1))
+        else if (mem_wb_reg_write && (mem_wb_rd != 5'd0) && (mem_wb_rd == ex_rs1))
             forward_a = 2'b01;
 
-        if (ex_mem_reg_write && (ex_mem_rd != 0) && (ex_mem_rd == ex_rs2))
+        if (ex_mem_reg_write && (ex_mem_rd != 5'd0) && (ex_mem_rd == ex_rs2))
             forward_b = 2'b10;
-        else if (mem_wb_reg_write && (mem_wb_rd != 0) && (mem_wb_rd == ex_rs2))
+        else if (mem_wb_reg_write && (mem_wb_rd != 5'd0) && (mem_wb_rd == ex_rs2))
             forward_b = 2'b01;
     end
 endmodule

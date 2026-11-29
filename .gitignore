@@ -9,3 +9,10 @@ sim/build/
 .vscode/
 .idea/
 .DS_Store
+obj_dir/
+obj_rtl/
+obj_gls/
+gls.vvp
+designs/*/runs/
+*_backup/
+*_output.txt

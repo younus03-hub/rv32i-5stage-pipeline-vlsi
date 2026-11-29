@@ -9,7 +9,10 @@ module rv32i_regfile (
     output logic [31:0] rdata1,
     output logic [31:0] rdata2
 );
+
+    // Name `regs` is kept: the core's simulation-only x0 check uses rf.regs[0]
     logic [31:0] regs [0:31];
+
     integer i;
 
     always_ff @(posedge clk or negedge rst_n) begin
@@ -21,8 +24,8 @@ module rv32i_regfile (
         end
     end
 
-    always_comb begin
-        rdata1 = (raddr1 == 5'd0) ? 32'd0 : regs[raddr1];
-        rdata2 = (raddr2 == 5'd0) ? 32'd0 : regs[raddr2];
-    end
+    // Asynchronous reads, x0 hard-wired to zero
+    assign rdata1 = (raddr1 == 5'd0) ? 32'd0 : regs[raddr1];
+    assign rdata2 = (raddr2 == 5'd0) ? 32'd0 : regs[raddr2];
+
 endmodule
