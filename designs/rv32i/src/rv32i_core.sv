@@ -178,7 +178,7 @@ module rv32i_core ( input logic clk, input logic rst_n,
             (id_ex_mem_write && (id_ex_funct3 == 3'b010)) ? 4'b1111 
             : 4'b0000;
 
-            if (branch_taken) begin pc <= branch_target; if_id_valid 
+            if (branch_taken && id_ex_valid) begin pc <= branch_target; if_id_valid 
                 <= 1'b0; if_id_pc <= 0; if_id_instr <= 32'h00000013; 
                 id_ex_valid <= 1'b0; id_ex_reg_write <= 0; 
                 id_ex_mem_write <= 0; id_ex_mem_read <= 0; 
