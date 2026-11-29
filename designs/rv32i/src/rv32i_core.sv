@@ -173,7 +173,7 @@ module rv32i_core ( input logic clk, input logic rst_n,
             id_ex_pc + 32'd4; ex_mem_rd <= id_ex_rd; 
             ex_mem_reg_write <= id_ex_reg_write; ex_mem_mem_write <= 
             id_ex_mem_write; ex_mem_mem_read <= id_ex_mem_read; 
-            ex_mem_jump <= id_ex_jump; ex_mem_we <= 
+            ex_mem_jump <= id_ex_jump; ex_mem_mem_to_reg <= id_ex_mem_to_reg; ex_mem_we <= 
             (id_ex_mem_write && (id_ex_funct3 == 3'b010)) ? 4'b1111 
             : 4'b0000;
 
