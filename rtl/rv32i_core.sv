@@ -42,7 +42,7 @@ module rv32i_core ( input logic clk, input logic rst_n,
     dec_jalr; logic [3:0] dec_alu_op; logic [2:0] dec_funct3;
 
     // Hazard/forwarding
-    logic stall; logic [1:0] forward_a, forward_b; logic [31:0] 
+    logic id_ex_lui, id_ex_auipc; logic [31:0] ex_alu_a; logic stall; logic [1:0] forward_a, forward_b; logic [31:0] 
     wb_data; logic [31:0] ex_a, ex_b_reg, ex_b_alu; logic [31:0] 
     ex_result; logic ex_zero; logic branch_taken; logic [31:0] 
     branch_target;
@@ -92,9 +92,10 @@ module rv32i_core ( input logic clk, input logic rst_n,
             ex_b_reg = wb_data; default: ex_b_reg = id_ex_rs2_val;
         endcase
 
-        ex_b_alu = id_ex_alu_src_imm ? id_ex_imm : ex_b_reg; end
+        ex_b_alu = id_ex_alu_src_imm ? id_ex_imm : ex_b_reg;
+        ex_alu_a = id_ex_lui ? 32'd0 : (id_ex_auipc ? id_ex_pc : ex_a); end
 
-    rv32i_alu alu ( .a(ex_a), .b(ex_b_alu), .op(id_ex_alu_op), 
+    rv32i_alu alu ( .a(ex_alu_a), .b(ex_b_alu), .op(id_ex_alu_op), 
         .y(ex_result), .zero(ex_zero)
     );
 
@@ -147,7 +148,7 @@ module rv32i_core ( input logic clk, input logic rst_n,
             id_ex_reg_write <= 0; id_ex_mem_write <= 0; 
             id_ex_mem_read <= 0; id_ex_mem_to_reg <= 0; 
             id_ex_alu_src_imm <= 0; id_ex_branch <= 0; id_ex_jump <= 
-            0; id_ex_jalr <= 0; id_ex_alu_op <= ALU_ADD;
+            0; id_ex_jalr <= 0; id_ex_alu_op <= ALU_ADD; id_ex_lui <= 0; id_ex_auipc <= 0;
 
             ex_mem_valid <= 0; ex_mem_alu_result <= 0; 
             ex_mem_rs2_val <= 0; ex_mem_pc4 <= 0; ex_mem_rd <= 0; 
@@ -221,7 +222,7 @@ else id_ex_rs2_val <= rf_rdata2;
                 id_ex_mem_to_reg <= dec_mem_to_reg; 
                 id_ex_alu_src_imm <= dec_alu_src_imm; id_ex_branch 
                 <= dec_branch; id_ex_jump <= dec_jump; id_ex_jalr <= 
-                dec_jalr; id_ex_alu_op <= dec_alu_op;
+                dec_jalr; id_ex_alu_op <= dec_alu_op; id_ex_lui <= (if_id_instr[6:0]==7'b0110111); id_ex_auipc <= (if_id_instr[6:0]==7'b0010111);
             end end
     end
 
