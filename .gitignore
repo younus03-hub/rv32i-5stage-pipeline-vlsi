@@ -16,3 +16,7 @@ gls.vvp
 designs/*/runs/
 *_backup/
 *_output.txt
+gl.vvp
+obj_*/
+rv32i_core.nl.v
+rtl_log_after_fix.txt
