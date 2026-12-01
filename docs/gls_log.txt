@@ -1,0 +1,9 @@
+=== branch ===
+PASS: dmem[16] = 32
+PASS: RV32I pipeline smoke test
+=== load ===
+PASS: dmem[16] = 42
+PASS: RV32I pipeline smoke test
+=== lui ===
+PASS: lui ok
+PASS: RV32I pipeline smoke test

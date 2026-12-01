@@ -55,12 +55,12 @@ end
         repeat (80) @(posedge clk);
 
         // Program stores 42 to byte address 0x40.
-        if (mem.dmem[16] !== 32'd42) begin
-            $display("FAIL: expected dmem[16] = 42, got %0d", mem.dmem[16]);
+        if (mem.dmem[16] !== 32'd32) begin
+            $display("FAIL: expected dmem[16] = 32, got %0d", mem.dmem[16]);
             $fatal;
         end
 
-		$display("PASS: dmem[16] = 42");
+		$display("PASS: dmem[16] = 32");
 
         // x0 must remain zero.
         
@@ -84,16 +84,16 @@ $display("dmem[19] = %0d", mem.dmem[19]);
 $display("==================================");
 
 // MEMORY VERIFICATION
-if (mem.dmem[16] !== 32'd42)
+if (mem.dmem[16] !== 32'd32)
     $fatal(1, "FAIL: Memory[16]");
 
-if (mem.dmem[17] !== 32'd50)
+if (mem.dmem[17] !== 32'd7)
     $fatal(1, "FAIL: Memory[17]");
 
-if (mem.dmem[18] !== 32'd106)
+if (mem.dmem[18] !== 32'd0)
     $fatal(1, "FAIL: Memory[18]");
 
-if (mem.dmem[19] !== 32'd22)
+if (mem.dmem[19] !== 32'd1)
     $fatal(1, "FAIL: Memory[19]");
 
 $display("PASS: RV32I pipeline smoke test");

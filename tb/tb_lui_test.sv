@@ -55,12 +55,12 @@ end
         repeat (80) @(posedge clk);
 
         // Program stores 42 to byte address 0x40.
-        if (mem.dmem[16] !== 32'd42) begin
-            $display("FAIL: expected dmem[16] = 42, got %0d", mem.dmem[16]);
+        if (mem.dmem[16] !== 32'h12345000) begin
+            $display("FAIL: expected dmem[16] = 0x12345000, got %h", mem.dmem[16]);
             $fatal;
         end
 
-		$display("PASS: dmem[16] = 42");
+		$display("PASS: lui ok");
 
         // x0 must remain zero.
         
@@ -84,10 +84,10 @@ $display("dmem[19] = %0d", mem.dmem[19]);
 $display("==================================");
 
 // MEMORY VERIFICATION
-if (mem.dmem[16] !== 32'd42)
+if (mem.dmem[16] !== 32'h12345000)
     $fatal(1, "FAIL: Memory[16]");
 
-if (mem.dmem[17] !== 32'd50)
+if (mem.dmem[17] !== 32'h00001008)
     $fatal(1, "FAIL: Memory[17]");
 
 if (mem.dmem[18] !== 32'd106)

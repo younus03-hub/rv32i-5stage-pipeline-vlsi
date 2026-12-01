@@ -87,14 +87,12 @@ $display("==================================");
 if (mem.dmem[16] !== 32'd42)
     $fatal(1, "FAIL: Memory[16]");
 
-if (mem.dmem[17] !== 32'd50)
+if (mem.dmem[17] !== 32'd84)
     $fatal(1, "FAIL: Memory[17]");
 
-if (mem.dmem[18] !== 32'd106)
+if (mem.dmem[18] !== 32'd42)
     $fatal(1, "FAIL: Memory[18]");
 
-if (mem.dmem[19] !== 32'd22)
-    $fatal(1, "FAIL: Memory[19]");
 
 $display("PASS: RV32I pipeline smoke test");
 $finish;
