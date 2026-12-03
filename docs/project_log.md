@@ -37,3 +37,9 @@
 - Evidence: evidence/p5_random/random_1_200.txt
 - Commit: d17bb43
 
+### Step 6.1 (2026-12-03)
+- Goal: Sub-word loads/stores (LB/LH/LBU/LHU/SB/SH)
+- Result: 3 new isa tests failed on old RTL (15/18), pass after change (18/18); subword random seeds 1-1000 pass 1000/1000; old random 1-200 pass 200/200 after change
+- Evidence: evidence/p6_isa/
+- Commit: 7ef9143
+
