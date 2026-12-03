@@ -16,3 +16,9 @@
 - Evidence: evidence/p3_directed/
 - Commit: 8f951aa
 
+### Step 4.1 (2026-12-03)
+- Goal: Hazard test suite
+- Result: 15/15 directed tests pass, model agrees with hand-derived expectations
+- Evidence: evidence/p4_hazard/
+- Commit: a4f2377
+
