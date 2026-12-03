@@ -10,3 +10,9 @@
 - Evidence: evidence/p2_cleanup/
 - Commit: e34b0a6
 
+### Step 3.1 (2026-12-03)
+- Goal: Unified directed testbench
+- Result: 4/4 directed tests pass (smoke, branch, load, lui_auipc)
+- Evidence: evidence/p3_directed/
+- Commit: 8f951aa
+
