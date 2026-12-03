@@ -43,3 +43,9 @@
 - Evidence: evidence/p6_isa/
 - Commit: 7ef9143
 
+### Step 6.2 (2026-12-03)
+- Goal: Sub-word logic cleanup (no behaviour change)
+- Result: <paste the four Summary/Random regression lines>; Icarus 'sorry' warnings 15 -> 0; lint warning count before <N> after <M>
+- Evidence: evidence/p6_isa/
+- Commit: 67d9d28
+
