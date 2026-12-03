@@ -1,0 +1,17 @@
+rtl/rv32i_mem_model.sv:47: warning: System task ($display) cannot be synthesized in an always_ff process.
+[PASS] smoke
+[PASS] branch
+[PASS] load
+[PASS] lui
+[PASS] hz_branch_after_alu
+[PASS] hz_branch_types
+[PASS] hz_flush_wrongpath
+[PASS] hz_fwd_both
+[PASS] hz_fwd_ex_mem
+[PASS] hz_jal_jalr
+[PASS] hz_load_branch
+[PASS] hz_load_use
+[PASS] hz_shifts_compare
+[PASS] hz_store_load
+[PASS] hz_x0
+Summary: 15 passed, 0 failed
