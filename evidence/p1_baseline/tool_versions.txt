@@ -9,3 +9,11 @@ Python 3.14.4
 git version 2.53.0
 Docker version 29.7.2, build a7dcaa6
 openlane: command not found
+OpenLane v2.3.10
+
+Copyright ©2020-2023 Efabless Corporation and other contributors.
+
+Available under the Apache License, version 2. Included with the source code,
+but you can also get a copy at https://www.apache.org/licenses/LICENSE-2.0
+
+Included tools and utilities may be distributed under stricter licenses.
