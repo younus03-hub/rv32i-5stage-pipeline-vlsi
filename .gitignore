@@ -23,3 +23,4 @@ rtl_log_after_fix.txt
 *.bak
 *.vvp
 docs/chat_archive/
+out/
