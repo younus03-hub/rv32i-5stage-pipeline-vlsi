@@ -27,7 +27,7 @@ module rv32i_core ( input logic clk, input logic rst_n,
     logic ex_mem_valid; logic [31:0] ex_mem_alu_result, 
     ex_mem_rs2_val, ex_mem_pc4; logic [4:0] ex_mem_rd; logic 
     ex_mem_reg_write, ex_mem_mem_write, ex_mem_mem_read, 
-    ex_mem_mem_to_reg, ex_mem_jump; logic [3:0] ex_mem_we;
+    ex_mem_mem_to_reg, ex_mem_jump; logic [2:0] ex_mem_funct3;
 
     // MEM/WB
     logic mem_wb_valid; logic [31:0] mem_wb_mem_data, 
@@ -130,10 +130,69 @@ module rv32i_core ( input logic clk, input logic rst_n,
             wb_data = mem_wb_pc4;
     end
 
-    assign dmem_addr = ex_mem_alu_result; assign dmem_wdata = 
-    ex_mem_rs2_val; assign dmem_re = ex_mem_mem_read && 
+    assign dmem_addr = ex_mem_alu_result; assign dmem_wdata = st_wdata; assign dmem_re = ex_mem_mem_read && 
     ex_mem_valid; assign dmem_we = (ex_mem_mem_write && 
-    ex_mem_valid) ? ex_mem_we : 4'b0000;
+    ex_mem_valid) ? st_we : 4'b0000;
+
+    // ---- Phase 6: sub-word loads/stores (MEM stage) ----
+    // Store: byte-enable and lane replication from funct3 and addr[1:0].
+    // Illegal store funct3 values write nothing.
+    logic [3:0]  st_we;
+    logic [31:0] st_wdata;
+    always_comb begin
+        st_we    = 4'b0000;
+        st_wdata = ex_mem_rs2_val;
+        case (ex_mem_funct3)
+            3'b000: begin                                   // SB
+                st_wdata = {4{ex_mem_rs2_val[7:0]}};
+                st_we    = 4'b0001 << ex_mem_alu_result[1:0];
+            end
+            3'b001: begin                                   // SH
+                st_wdata = {2{ex_mem_rs2_val[15:0]}};
+                st_we    = ex_mem_alu_result[1] ? 4'b1100 : 4'b0011;
+            end
+            3'b010:  st_we = 4'b1111;                       // SW
+            default: st_we = 4'b0000;
+        endcase
+    end
+
+    // Load: select byte/half lane, then sign- or zero-extend, before the MEM/WB register
+    // (keeps this logic off the WB-to-EX forwarding path).
+    logic [31:0] ld_data;
+    logic [7:0]  ld_byte;
+    logic [15:0] ld_half;
+    always_comb begin
+        ld_byte = 8'd0;
+        ld_half = 16'd0;
+        ld_data = dmem_rdata;                               // LW and illegal funct3
+        case (ex_mem_funct3)
+            3'b000, 3'b100: begin                           // LB / LBU
+                case (ex_mem_alu_result[1:0])
+                    2'd0:    ld_byte = dmem_rdata[7:0];
+                    2'd1:    ld_byte = dmem_rdata[15:8];
+                    2'd2:    ld_byte = dmem_rdata[23:16];
+                    default: ld_byte = dmem_rdata[31:24];
+                endcase
+                ld_data = ex_mem_funct3[2] ? {24'd0, ld_byte} : {{24{ld_byte[7]}}, ld_byte};
+            end
+            3'b001, 3'b101: begin                           // LH / LHU
+                ld_half = ex_mem_alu_result[1] ? dmem_rdata[31:16] : dmem_rdata[15:0];
+                ld_data = ex_mem_funct3[2] ? {16'd0, ld_half} : {{16{ld_half[15]}}, ld_half};
+            end
+            default: ld_data = dmem_rdata;
+        endcase
+    end
+
+`ifndef SYNTHESIS
+    // Misaligned halfword/word accesses are unsupported: warn in simulation.
+    always @(posedge clk) begin
+        if (rst_n && ex_mem_valid && (ex_mem_mem_read || ex_mem_mem_write)) begin
+            if ((ex_mem_funct3[1:0] == 2'b10 && ex_mem_alu_result[1:0] != 2'b00) ||
+                (ex_mem_funct3[1:0] == 2'b01 && ex_mem_alu_result[0]   != 1'b0))
+                $warning("misaligned access: addr=%h funct3=%b", ex_mem_alu_result, ex_mem_funct3);
+        end
+    end
+`endif
 
     assign halted = 1'b0;
 
@@ -153,8 +212,7 @@ module rv32i_core ( input logic clk, input logic rst_n,
             ex_mem_valid <= 0; ex_mem_alu_result <= 0; 
             ex_mem_rs2_val <= 0; ex_mem_pc4 <= 0; ex_mem_rd <= 0; 
             ex_mem_reg_write <= 0; ex_mem_mem_write <= 0; 
-            ex_mem_mem_read <= 0; ex_mem_mem_to_reg <= 0; ex_mem_jump <=0; ex_mem_we 
-            <= 0;
+            ex_mem_mem_read <= 0; ex_mem_mem_to_reg <= 0; ex_mem_jump <=0; ex_mem_funct3 <= 0;
 
             mem_wb_valid <= 0; mem_wb_mem_data <= 0; 
             mem_wb_alu_result <= 0; mem_wb_pc4 <= 0; mem_wb_rd <= 0; 
@@ -162,8 +220,7 @@ module rv32i_core ( input logic clk, input logic rst_n,
             mem_wb_jump <= 0;
         end else begin
             // MEM/WB
-            mem_wb_valid <= ex_mem_valid; mem_wb_mem_data <= 
-            dmem_rdata; mem_wb_alu_result <= ex_mem_alu_result; 
+            mem_wb_valid <= ex_mem_valid; mem_wb_mem_data <= ld_data; mem_wb_alu_result <= ex_mem_alu_result; 
             mem_wb_pc4 <= ex_mem_pc4; mem_wb_rd <= ex_mem_rd; 
             mem_wb_reg_write <= ex_mem_reg_write; mem_wb_mem_to_reg 
             <= ex_mem_mem_to_reg; mem_wb_jump <= ex_mem_jump;
@@ -174,9 +231,7 @@ module rv32i_core ( input logic clk, input logic rst_n,
             id_ex_pc + 32'd4; ex_mem_rd <= id_ex_rd; 
             ex_mem_reg_write <= id_ex_reg_write; ex_mem_mem_write <= 
             id_ex_mem_write; ex_mem_mem_read <= id_ex_mem_read; 
-            ex_mem_jump <= id_ex_jump; ex_mem_mem_to_reg <= id_ex_mem_to_reg; ex_mem_we <= 
-            (id_ex_mem_write && (id_ex_funct3 == 3'b010)) ? 4'b1111 
-            : 4'b0000;
+            ex_mem_jump <= id_ex_jump; ex_mem_mem_to_reg <= id_ex_mem_to_reg; ex_mem_funct3 <= id_ex_funct3;
 
             if (branch_taken && id_ex_valid) begin pc <= branch_target; if_id_valid 
                 <= 1'b0; if_id_pc <= 0; if_id_instr <= 32'h00000013; 

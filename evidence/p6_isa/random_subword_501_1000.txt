@@ -1,0 +1,17 @@
+rtl/rv32i_core.sv:142: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/rv32i_core.sv:142: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/rv32i_core.sv:142: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/rv32i_core.sv:142: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/rv32i_core.sv:164: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/rv32i_core.sv:164: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/rv32i_core.sv:164: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/rv32i_core.sv:164: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/rv32i_core.sv:164: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/rv32i_core.sv:164: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/rv32i_core.sv:164: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/rv32i_core.sv:164: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/rv32i_core.sv:164: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/rv32i_core.sv:164: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/rv32i_core.sv:164: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/rv32i_mem_model.sv:47: warning: System task ($display) cannot be synthesized in an always_ff process.
+Random regression: seeds 501..1000, len=100: 500 passed, 0 failed
