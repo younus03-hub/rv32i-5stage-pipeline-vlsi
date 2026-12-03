@@ -10,6 +10,8 @@ RT = {'add':(0x00,0),'sub':(0x20,0),'sll':(0,1),'slt':(0,2),'sltu':(0,3),
 IT = {'addi':0,'slti':2,'sltiu':3,'xori':4,'ori':6,'andi':7}
 SH = {'slli':(0x00,1),'srli':(0x00,5),'srai':(0x20,5)}
 BR = {'beq':0,'bne':1,'blt':4,'bge':5,'bltu':6,'bgeu':7}
+LD = {'lb':0,'lh':1,'lw':2,'lbu':4,'lhu':5}
+ST = {'sb':0,'sh':1,'sw':2}
 
 def reg(s):
     s = s.strip().lower()
@@ -62,10 +64,10 @@ def assemble(text):
             elif mn in RT: w = enc_r(RT[mn][0],reg(a[2]),reg(a[1]),RT[mn][1],reg(a[0]),0x33)
             elif mn in IT: w = enc_i(chk(num(a[2]),12,True,'imm'),reg(a[1]),IT[mn],reg(a[0]),0x13)
             elif mn in SH: w = enc_i((SH[mn][0]<<5)|chk(num(a[2]),5,False,'shamt'),reg(a[1]),SH[mn][1],reg(a[0]),0x13)
-            elif mn in ('lw','sw'):
+            elif mn in LD or mn in ST:
                 m = re.fullmatch(r'(-?\w+)\((\w+)\)', a[1])
                 imm, base = chk(num(m.group(1)),12,True,'offset'), reg(m.group(2))
-                w = enc_i(imm,base,2,reg(a[0]),0x03) if mn=='lw' else enc_s(imm,reg(a[0]),base,2,0x23)
+                w = enc_i(imm,base,LD[mn],reg(a[0]),0x03) if mn in LD else enc_s(imm,reg(a[0]),base,ST[mn],0x23)
             elif mn in BR: w = enc_b(chk(target(a[2]),13,True,'branch offset'),reg(a[1]),reg(a[0]),BR[mn],0x63)
             elif mn == 'jal': w = enc_j(chk(target(a[1]),21,True,'jal offset'),reg(a[0]),0x6f)
             elif mn == 'jalr':

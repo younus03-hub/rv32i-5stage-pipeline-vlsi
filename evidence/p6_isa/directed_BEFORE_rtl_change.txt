@@ -1,0 +1,42 @@
+rtl/rv32i_mem_model.sv:47: warning: System task ($display) cannot be synthesized in an always_ff process.
+[PASS] smoke
+[PASS] branch
+[PASS] load
+[PASS] lui
+[PASS] hz_branch_after_alu
+[PASS] hz_branch_types
+[PASS] hz_flush_wrongpath
+[PASS] hz_fwd_both
+[PASS] hz_fwd_ex_mem
+[PASS] hz_jal_jalr
+[PASS] hz_load_branch
+[PASS] hz_load_use
+[PASS] hz_shifts_compare
+[PASS] hz_store_load
+[PASS] hz_x0
+[FAIL] isa_lb_lh
+MISMATCH dmem[17]: expected 0000007f, got 80ff017f
+MISMATCH dmem[18]: expected 00000001, got 80ff017f
+MISMATCH dmem[19]: expected ffffffff, got 80ff017f
+MISMATCH dmem[20]: expected ffffff80, got 80ff017f
+MISMATCH dmem[21]: expected 000000ff, got 80ff017f
+MISMATCH dmem[22]: expected 00000080, got 80ff017f
+MISMATCH dmem[23]: expected 0000017f, got 80ff017f
+MISMATCH dmem[24]: expected ffff80ff, got 80ff017f
+[FAIL] isa_sb_sh
+MISMATCH dmem[16]: expected 07bc33aa, got 11223344
+MISMATCH dmem[17]: expected 0000aa00, got 00000000
+MISMATCH dmem[18]: expected 00aa0000, got 00000000
+MISMATCH dmem[19]: expected aa000000, got 00000000
+MISMATCH dmem[20]: expected 000007bc, got 00000000
+MISMATCH dmem[21]: expected 07bc0000, got 00000000
+MISMATCH dmem[22]: expected 00000078, got 00000000
+MISMATCH dmem[23]: expected 00005678, got 00000000
+[FAIL] isa_subword_hazard
+MISMATCH dmem[17]: expected ffff80ff, got 80ff017f
+MISMATCH dmem[18]: expected 000000ff, got 00000000
+MISMATCH dmem[19]: expected 000080ff, got 00000000
+MISMATCH dmem[20]: expected ffffff00, got 01fe02fe
+MISMATCH dmem[21]: expected 00000081, got 80ff0180
+FAIL: sim/isa_subword_hazard.hex (5 of 6 words wrong)
+Summary: 15 passed, 3 failed

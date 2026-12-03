@@ -18,6 +18,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--len', type=int, default=60)
+    ap.add_argument('--subword', action='store_true', help='also use lb/lh/lbu/lhu/sb/sh')
     a = ap.parse_args()
     if a.len > 150: raise SystemExit('--len must be <= 150 (instruction memory is 256 words)')
     r = random.Random(a.seed)
@@ -37,6 +38,17 @@ def main():
         return r.randint(-2048, 2047)
     def off(): return r.randrange(0, 128, 4)
 
+    def sub_mem(is_load):
+        if is_load: op = r.choice(['lw','lw','lh','lhu','lb','lbu'])
+        else: op = r.choice(['sw','sw','sh','sb'])
+        size = 4 if op[1] == 'w' else (2 if op[1] == 'h' else 1)
+        o = r.randrange(0, 128, size)
+        if r.random() < 0.15:
+            t = r.randint(1, 30)
+            first = f'addi x{t}, x31, {o}'
+            return [first, f'{op} x{dst() if is_load else src()}, 0(x{t})']
+        return [f'{op} x{dst() if is_load else src()}, {o}(x31)']
+
     def simple():
         k = r.random()
         if k < 0.40: return [f'{r.choice(RT)} x{dst()}, x{src()}, x{src()}']
@@ -44,6 +56,8 @@ def main():
         if k < 0.72: return [f'{r.choice(SH)} x{dst()}, x{src()}, {r.randint(0, 31)}']
         if k < 0.78: return [f'lui x{dst()}, {r.getrandbits(20)}']
         if k < 0.82: return [f'auipc x{dst()}, {r.getrandbits(20)}']
+        if a.subword and k < 0.92: return sub_mem(True)
+        if a.subword: return sub_mem(False)
         if k < 0.92:
             if r.random() < 0.15:      # address produced by the instruction just before
                 t = r.randint(1, 30)

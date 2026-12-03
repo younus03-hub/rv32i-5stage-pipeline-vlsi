@@ -10,7 +10,7 @@ TESTS="smoke:sim/program.hex
 branch:sim/program_branch.hex
 load:sim/program_load.hex
 lui:sim/program_lui.hex"
-for f in sim/hz_*.hex; do
+for f in sim/hz_*.hex sim/isa_*.hex; do
   TESTS="$TESTS
 $(basename "$f" .hex):$f"
 done

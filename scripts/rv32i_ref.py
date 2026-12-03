@@ -37,12 +37,16 @@ def run(words, words_mem=256, max_steps=100000):
         elif op == 0x17: res = pc + (i & 0xfffff000)
         elif op == 0x03:
             ad = (a + imm_i) & M
-            assert f3 == 2 and ad % 4 == 0 and ad >> 2 < words_mem, f'bad load @pc={pc:#x}'
-            res = dmem[ad >> 2]
+            size = {0: 1, 1: 2, 2: 4, 4: 1, 5: 2}.get(f3)
+            assert size and ad % size == 0 and ad >> 2 < words_mem, f'bad load @pc={pc:#x}'
+            raw = (dmem[ad >> 2] >> ((ad & 3) * 8)) & ((1 << (8 * size)) - 1)
+            res = sx(raw, 8 * size) if f3 in (0, 1) else raw
         elif op == 0x23:
             ad = (a + imm_s) & M
-            assert f3 == 2 and ad % 4 == 0 and ad >> 2 < words_mem, f'bad store @pc={pc:#x}'
-            dmem[ad >> 2] = b
+            size = {0: 1, 1: 2, 2: 4}.get(f3)
+            assert size and ad % size == 0 and ad >> 2 < words_mem, f'bad store @pc={pc:#x}'
+            mask = ((1 << (8 * size)) - 1) << ((ad & 3) * 8)
+            dmem[ad >> 2] = (dmem[ad >> 2] & ~mask & M) | ((b << ((ad & 3) * 8)) & mask)
             if ad >> 2 not in written: written.append(ad >> 2)
         elif op == 0x63:
             t = {0: a == b, 1: a != b, 4: s32(a) < s32(b), 5: s32(a) >= s32(b),
