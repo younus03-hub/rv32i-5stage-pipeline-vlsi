@@ -16,15 +16,12 @@
 - Evidence: evidence/p3_directed/
 - Commit: 8f951aa
 
-### Step 4.1 (2026-12-03)
-- Goal: Hazard test suite
-- Result: 15/15 directed tests pass, model agrees with hand-derived expectations
-- Evidence: evidence/p4_hazard/
-- Commit: a4f2377
-
 ### Step 1.2 (2026-12-03)
 - Goal: Baseline metrics captured
 - Result: final_check2: 20,926 instances, 131,659 um2, 6.866 mW, worst setup +3.612 ns (max_ss_100C_1v60), worst hold +0.105 ns (min_ff_n40C_1v95), DRC/LVS/antenna 0. REPORT.md figures are from the earlier run RUN_2026-11-29_19-26-56
 - Evidence: evidence/p1_baseline/metrics_final_check2.json
 - Commit: 6319560
+
+### Correction (2026-12-03)
+- Step 4.1 was logged before the hazard kit was installed; only the 4 original tests had run. Properly re-run below.
 

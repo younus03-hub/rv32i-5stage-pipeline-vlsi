@@ -1,5 +1,0 @@
-rtl/rv32i_mem_model.sv:47: warning: System task ($display) cannot be synthesized in an always_ff process.
-[PASS] smoke
-[PASS] branch
-[PASS] load
-[PASS] lui
