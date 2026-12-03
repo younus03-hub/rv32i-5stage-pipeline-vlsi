@@ -21,5 +21,5 @@ CELLS ?= $(dir $(firstword $(shell find $(HOME)/.volare -path "*sky130A/libs.ref
 
 .PHONY: gls
 gls:
-	iverilog -g2012 -DFUNCTIONAL -DUNIT_DELAY=\#1 -o gl.vvp tb/tb_rv32i_core_gls.sv rtl/rv32i_mem_model.sv $(RUN)/final/nl/rv32i_core.nl.v $(CELLS)/primitives.v $(CELLS)/sky130_fd_sc_hd.v
+	iverilog -g2012 -DFUNCTIONAL -DUNIT_DELAY=\#0 -o gl.vvp tb/tb_rv32i_core_gls.sv rtl/rv32i_mem_model.sv $(RUN)/final/nl/rv32i_core.nl.v $(CELLS)/primitives.v $(CELLS)/sky130_fd_sc_hd.v
 	vvp gl.vvp
