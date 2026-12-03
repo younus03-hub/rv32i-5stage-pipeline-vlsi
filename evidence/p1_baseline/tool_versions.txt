@@ -1,0 +1,11 @@
+Thu Dec  3 07:40:43 UTC 2026
+Linux Younuuu12 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 GNU/Linux
+Description:	Ubuntu 26.04.1 LTS
+Icarus Verilog version 12.0 (stable) ()
+Unable to get version from "/usr/lib/x86_64-linux-gnu/ivl/ivlpp -V"
+Unable to get version from "/usr/lib/x86_64-linux-gnu/ivl/ivl -V -C"/tmp/ivrlh2977e35d" -C"/usr/lib/x86_64-linux-gnu/ivl/vvp.conf""
+Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+Python 3.14.4
+git version 2.53.0
+Docker version 29.7.2, build a7dcaa6
+openlane: command not found
