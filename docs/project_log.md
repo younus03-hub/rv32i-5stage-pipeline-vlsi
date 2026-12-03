@@ -25,3 +25,15 @@
 ### Correction (2026-12-03)
 - Step 4.1 was logged before the hazard kit was installed; only the 4 original tests had run. Properly re-run below.
 
+### Step 4.1 (2026-12-03)
+- Goal: Hazard test suite (11 new programs, no NOP padding)
+- Result: 15/15 directed tests pass on RTL; reference model agrees with all hand-derived expectations
+- Evidence: evidence/p4_hazard/
+- Commit: d17bb43
+
+### Step 5.1 (2026-12-03)
+- Goal: Random regression seeds 1-200, len 60
+- Result: 200 passed, 0 failed (RTL vs Python reference model, register signature compared)
+- Evidence: evidence/p5_random/random_1_200.txt
+- Commit: d17bb43
+
