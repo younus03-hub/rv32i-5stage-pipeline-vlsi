@@ -1,0 +1,2 @@
+rtl/rv32i_mem_model.sv:47: warning: System task ($display) cannot be synthesized in an always_ff process.
+Random regression: seeds 1..500, len=60: 500 passed, 0 failed

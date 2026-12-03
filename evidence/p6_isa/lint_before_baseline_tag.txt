@@ -1,0 +1,72 @@
+%Warning-MULTITOP: rtl/rv32i_mem_model.sv:1:8: Multiple top level modules
+                                             : ... Suggest see manual; fix the duplicates, or use --top-module to select top.
+                   ... For warning description see https://verilator.org/warn/MULTITOP?v=5.032
+                   ... Use "/* verilator lint_off MULTITOP */" and lint_on around source to disable this message.
+                                             : ... Top module 'rv32i_core'
+    2 | module rv32i_core ( input logic clk, input logic rst_n,
+      |        ^~~~~~~~~~
+                                             : ... Top module 'rv32i_mem_model'
+    1 | module rv32i_mem_model #(
+      |        ^~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: rtl/rv32i_mem_model.sv:27:24: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'ia' generates 30 bits.
+                                                  : ... note: In instance 'rv32i_mem_model'
+   27 |     assign ia_ok = (ia < WORDS);
+      |                        ^
+%Warning-WIDTHEXPAND: rtl/rv32i_mem_model.sv:28:24: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'da' generates 30 bits.
+                                                  : ... note: In instance 'rv32i_mem_model'
+   28 |     assign da_ok = (da < WORDS);
+      |                        ^
+%Warning-WIDTHTRUNC: rtl/rv32i_mem_model.sv:36:30: Bit extraction of array[255:0] requires 8 bit index, not 30 bits.
+                                                 : ... note: In instance 'rv32i_mem_model'
+   36 |             imem_rdata = imem[ia];
+      |                              ^
+%Warning-WIDTHTRUNC: rtl/rv32i_mem_model.sv:39:30: Bit extraction of array[255:0] requires 8 bit index, not 30 bits.
+                                                 : ... note: In instance 'rv32i_mem_model'
+   39 |             dmem_rdata = dmem[da];
+      |                              ^
+%Warning-WIDTHTRUNC: rtl/rv32i_mem_model.sv:50:33: Bit extraction of array[255:0] requires 8 bit index, not 30 bits.
+                                                 : ... note: In instance 'rv32i_mem_model'
+   50 |             if (dmem_we[0]) dmem[da][7:0]   <= dmem_wdata[7:0];
+      |                                 ^
+%Warning-WIDTHTRUNC: rtl/rv32i_mem_model.sv:51:33: Bit extraction of array[255:0] requires 8 bit index, not 30 bits.
+                                                 : ... note: In instance 'rv32i_mem_model'
+   51 |             if (dmem_we[1]) dmem[da][15:8]  <= dmem_wdata[15:8];
+      |                                 ^
+%Warning-WIDTHTRUNC: rtl/rv32i_mem_model.sv:52:33: Bit extraction of array[255:0] requires 8 bit index, not 30 bits.
+                                                 : ... note: In instance 'rv32i_mem_model'
+   52 |             if (dmem_we[2]) dmem[da][23:16] <= dmem_wdata[23:16];
+      |                                 ^
+%Warning-WIDTHTRUNC: rtl/rv32i_mem_model.sv:53:33: Bit extraction of array[255:0] requires 8 bit index, not 30 bits.
+                                                 : ... note: In instance 'rv32i_mem_model'
+   53 |             if (dmem_we[3]) dmem[da][31:24] <= dmem_wdata[31:24];
+      |                                 ^
+%Warning-UNUSEDSIGNAL: rtl/rv32i_mem_model.sv:6:25: Bits of signal are not used: 'imem_addr'[1:0]
+                                                  : ... note: In instance 'rv32i_mem_model'
+    6 |     input  logic [31:0] imem_addr,
+      |                         ^~~~~~~~~
+%Warning-UNDRIVEN: rtl/rv32i_mem_model.sv:16:18: Signal is not driven: 'imem'
+                                               : ... note: In instance 'rv32i_mem_model'
+   16 |     logic [31:0] imem [0:WORDS-1];
+      |                  ^~~~
+%Warning-UNUSEDSIGNAL: rtl/rv32i_decoder.sv:2:25: Bits of signal are not used: 'instr'[24:15,11:7]
+                                                : ... note: In instance 'rv32i_core.dec'
+    2 |     input  logic [31:0] instr,
+      |                         ^~~~~
+%Warning-UNUSEDSIGNAL: rtl/rv32i_decoder.sv:28:17: Signal is not used: 'funct7'
+                                                 : ... note: In instance 'rv32i_core.dec'
+   28 |     logic [6:0] funct7;
+      |                 ^~~~~~
+%Warning-UNUSEDSIGNAL: rtl/rv32i_imm_gen.sv:2:25: Bits of signal are not used: 'instr'[6:0]
+                                                : ... note: In instance 'rv32i_core.immgen'
+    2 |     input  logic [31:0] instr,
+      |                         ^~~~~
+%Warning-SYNCASYNCNET: rtl/rv32i_core.sv:2:50: Signal flopped as both synchronous and async: 'rv32i_core.rst_n'
+                       rtl/rv32i_core.sv:140:58: ... Location of async usage
+  140 |     always_ff @(posedge clk or negedge rst_n) begin if (!rst_n) 
+      |                                                          ^~~~~
+                       rtl/rv32i_core.sv:232:9: ... Location of sync usage
+  232 |     if (rst_n && rf.regs[0] !== 32'd0) begin
+      |         ^~~~~
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+- Verilator: Built from 0.203 MB sources in 9 modules, into 0.121 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.028 s (elab=0.003, cvt=0.015, bld=0.000); cpu 0.028 s on 1 threads; alloced 9.234 MB
