@@ -1,0 +1,15 @@
+Total coverage (352/391) 90.00%
+
+file                       points  never-hit coverage
+rv32i_alu.sv                   22          1      95%
+rv32i_core.sv                 150          3      98%
+rv32i_decoder.sv               84          2      97%
+rv32i_imm_gen.sv                3          0     100%
+
+Never-hit points (rv32i_*.sv, excluding the simulation memory model):
+out/cov/annot/rv32i_alu.sv:44:%000000             default:  y = 32'd0;
+out/cov/annot/rv32i_core.sv:11:%000000     output logic halted );
+out/cov/annot/rv32i_core.sv:122:%000000                 default: branch_taken = 1'b0;
+out/cov/annot/rv32i_core.sv:207:%000000                 $warning("misaligned access: addr=%h funct3=%b", ex_mem_alu_result, ex_mem_funct3);
+out/cov/annot/rv32i_decoder.sv:65:%000000                     default: alu_op = ALU_ADD;
+out/cov/annot/rv32i_decoder.sv:81:%000000                     default: alu_op = ALU_ADD;

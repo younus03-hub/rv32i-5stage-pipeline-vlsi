@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 FIRST=${1:-1}; LAST=${2:-200}; LEN=${3:-60}
 mkdir -p build out/random
-iverilog -g2012 -s tb_directed -o build/directed.vvp rtl/*.sv tb/tb_directed.sv || exit 1
+iverilog -g2012 -DRTL_CHECKS -s tb_directed -o build/directed.vvp "${RTL_DIR:-rtl}"/*.sv tb/tb_directed.sv || exit 1
 : > out/random/failed_seeds.txt
 pass=0; fail=0
 for seed in $(seq "$FIRST" "$LAST"); do

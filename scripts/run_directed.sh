@@ -4,7 +4,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 mkdir -p build out
-iverilog -g2012 -s tb_directed -o build/directed.vvp rtl/*.sv tb/tb_directed.sv || exit 1
+iverilog -g2012 -DRTL_CHECKS -s tb_directed -o build/directed.vvp "${RTL_DIR:-rtl}"/*.sv tb/tb_directed.sv || exit 1
 
 TESTS="smoke:sim/program.hex
 branch:sim/program_branch.hex

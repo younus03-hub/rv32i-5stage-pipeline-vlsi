@@ -1,0 +1,28 @@
+[M01] KILLED   (directed: 8 test(s)) - EX/MEM forwarding to operand A disabled
+[M02] KILLED   (directed: 13 test(s)) - MEM/WB forwarding to operand B disabled
+[M03] KILLED   (directed: 1 test(s)) - x0 may be forwarded (operand B)
+[M04] KILLED   (directed: 3 test(s)) - load-use stall ignores rs2
+[M05] KILLED   (directed: 5 test(s)) - load-use stall removed
+[M06] KILLED   (directed: 1 test(s)) - SRA behaves as SRL
+[M07] KILLED   (directed: 1 test(s)) - SLT compares unsigned
+[M08] KILLED   (directed: 1 test(s)) - SLTU compares signed
+[M09] KILLED   (directed: 1 test(s)) - branch immediate bit mix-up
+[M10] KILLED   (directed: 1 test(s)) - BLT unsigned
+[M11] KILLED   (directed: 1 test(s)) - BGEU signed
+[M12] KILLED   (directed: 1 test(s)) - JALR does not clear bit 0
+[M13] KILLED   (directed: 2 test(s)) - link address = pc instead of pc+4
+[M14] KILLED   (directed: 7 test(s)) - IF/ID not invalidated on taken branch
+[M15] KILLED   (directed: 4 test(s)) - WB-to-ID bypass removed (rs1)
+[M16] KILLED   (directed: 2 test(s)) - AUIPC ignores pc
+[M17] KILLED   (random: 19 seed(s)) - LUI does not zero operand A
+[M18] KILLED   (directed: 2 test(s)) - LB zero-extends
+[M19] KILLED   (directed: 2 test(s)) - SH lane swapped
+[M20] KILLED   (directed: 1 test(s)) - SB data not replicated across lanes
+[M21] KILLED   (directed: 5 test(s)) - stall bubble marked valid
+[M22] KILLED   (directed: 1 test(s)) - forwarding priority lost (MEM/WB overrides EX/MEM)
+[M23] KILLED   (directed: 10 test(s)) - store data not forwarded
+[M24] SURVIVED (expected, equivalent) - branch in a bubble is allowed to redirect the pc
+[M25] KILLED   (directed: 3 test(s)) - x0 can be written
+[M26] SURVIVED (expected, equivalent) - CONTROL: comment-only change, equivalent mutant, expected to survive
+[M27] SURVIVED (expected, equivalent) - store enable ignores instruction valid
+Mutation result: 24 killed, 3 survived (0 unexpected), of 27 mutants

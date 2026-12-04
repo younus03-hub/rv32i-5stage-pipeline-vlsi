@@ -3,25 +3,19 @@ on:
   push:
   pull_request:
 jobs:
-  simulation:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y iverilog verilator python3
+      - name: Full regression (sync, model, directed, random, lint)
+        run: ./scripts/run_all.sh
+  mutation:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Install tools
         run: sudo apt-get update && sudo apt-get install -y iverilog python3
-      - name: RTL and OpenLane source copies in sync
-        run: ./scripts/check_sync.sh
-      - name: Assemble test programs
-        run: ./scripts/build_hex.sh
-      - name: Reference model agrees with expectations
-        run: ./scripts/check_model.sh
-      - name: Directed tests
-        run: ./scripts/run_directed.sh
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install Verilator
-        run: sudo apt-get update && sudo apt-get install -y verilator
-      - name: Lint RTL
-        run: ./scripts/run_verilator.sh
+      - name: Mutation test
+        run: ./scripts/build_hex.sh && ./scripts/mutation_test.sh 40

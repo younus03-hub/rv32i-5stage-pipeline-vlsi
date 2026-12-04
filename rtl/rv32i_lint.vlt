@@ -1,0 +1,9 @@
+// Lint waivers for the synthesizable core. Each one is justified; anything new fails lint.
+`verilator_config
+// Decoder and immediate generator only use the instruction fields they need.
+lint_off -rule UNUSEDSIGNAL -file "*rv32i_decoder.sv"  -match "*instr*"
+lint_off -rule UNUSEDSIGNAL -file "*rv32i_decoder.sv"  -match "*funct7*"
+lint_off -rule UNUSEDSIGNAL -file "*rv32i_imm_gen.sv"  -match "*instr*"
+// rst_n is the async reset of the flops and, in simulation-only checks under
+// `ifndef SYNTHESIS, a plain enable. Not present in the synthesized netlist.
+lint_off -rule SYNCASYNCNET -file "*rv32i_core.sv"
