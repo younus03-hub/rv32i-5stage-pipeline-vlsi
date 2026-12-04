@@ -1,7 +1,5 @@
 `timescale 1ns/1ps
 // Usage: vvp build/directed.vvp +HEX=<prog.hex> +EXP=<expected.exp> [+CYCLES=n] [+DUMP=<file>]
-// .exp format: one "<dmem word index decimal> <expected hex>" per line, no comments.
-// No hierarchical refs into dut, so it works for RTL and gate-level netlists.
 module tb_directed;
     logic clk = 0;
     logic rst_n = 0;
