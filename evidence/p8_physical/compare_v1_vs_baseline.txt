@@ -1,0 +1,32 @@
+metric                                       baseline            new        delta  verdict
+------------------------------------------------------------------------------------------
+Standard-cell instances                        20,926         21,631         +705 (+3.37%)  worse
+Instance area                                 131,659        134,839        +3180 (+2.42%)  worse
+Total power (default activity)                  6.866          8.207       +1.341 (+19.53%)  worse
+Worst setup slack (all corners)                 3.612          4.657       +1.045  better
+Worst hold slack (all corners)                 0.1048         0.1094    +0.004571  better
+Route DRC errors                                    0              0           +0  OK
+Magic DRC errors                                    0              0           +0  OK
+KLayout DRC errors                                  0              0           +0  OK
+LVS device differences                              0              0           +0  OK
+Antenna violating nets                              0              1           +1  FAIL (must be 0)
+Antenna violating pins                              0              1           +1  FAIL (must be 0)
+Setup slack @ max_ff_n40C_1v95                     23          22.75      -0.2438  worse
+Setup slack @ max_ss_100C_1v60                  3.612          4.657       +1.045  better
+Setup slack @ max_tt_025C_1v80                  17.72          18.38      +0.6608  better
+Setup slack @ min_ff_n40C_1v95                  23.49          22.95      -0.5402  worse
+Setup slack @ min_ss_100C_1v60                  4.983          5.866       +0.883  better
+Setup slack @ min_tt_025C_1v80                  18.45          19.05      +0.5969  better
+Setup slack @ nom_ff_n40C_1v95                  23.23          22.83      -0.4026  worse
+Setup slack @ nom_ss_100C_1v60                  4.243          5.239      +0.9952  better
+Setup slack @ nom_tt_025C_1v80                  18.06          18.69      +0.6279  better
+Hold slack @ max_ff_n40C_1v95                  0.1084         0.1132    +0.004842  better
+Hold slack @ max_ss_100C_1v60                  0.8783         0.8964     +0.01809  better
+Hold slack @ max_tt_025C_1v80                  0.3134         0.3294     +0.01603  better
+Hold slack @ min_ff_n40C_1v95                  0.1048         0.1094    +0.004571  better
+Hold slack @ min_ss_100C_1v60                  0.8683         0.8744    +0.006026  better
+Hold slack @ min_tt_025C_1v80                  0.3086         0.3214     +0.01279  better
+Hold slack @ nom_ff_n40C_1v95                  0.1066         0.1111    +0.004504  better
+Hold slack @ nom_ss_100C_1v60                  0.8736         0.8883     +0.01473  better
+Hold slack @ nom_tt_025C_1v80                  0.3111         0.3265     +0.01543  better
+wrote evidence/p8_physical/compare_v1_vs_baseline.md
