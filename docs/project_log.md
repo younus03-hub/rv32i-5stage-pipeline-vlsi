@@ -55,3 +55,9 @@
 - Evidence: evidence/p7_regression/
 - Commit: f95f689
 
+### Step 7.2 (2026-12-04)
+- Goal: Regression re-run with verified sync check
+- Result: PASS RTL copies in sync                 SYNC OK;PASS assemble test programs             assembled 15 programs;PASS model agrees with expectations     smoke                  MODEL OK;PASS directed tests + assertions        Summary: 19 passed, 0 failed;PASS random 1-200 (word ops)            Random regression: seeds 1..200, len=60: 200 passed, 0 failed;PASS random 1-300 (sub-word ops)        Random regression: seeds 1..300, len=60: 300 passed, 0 failed;PASS random 1001-1100 (short)           Random regression: seeds 1001..1100, len=15: 100 passed, 0 failed;PASS lint (core, waivers only)          Verilator lint: clean (core only; waivers are in rtl/rv32i_lint.vlt);---- 8 of 8 steps passed; logs in out/all/ ----;
+- Evidence: out/all/summary.txt
+- Commit: a2f1531
+
